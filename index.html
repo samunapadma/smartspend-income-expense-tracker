@@ -1,0 +1,210 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartSpend | Income & Expense Tracker</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Chart.js for analytical graphs -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">
+            <h2>SmartSpend</h2>
+            <p>Track Smart. Save More.</p>
+        </div>
+
+        <button id="themeToggle" class="theme-btn">🌙 Dark Mode</button>
+    </header>
+
+    <main class="container">
+
+        <section class="welcome">
+            <div>
+                <h1>Dashboard</h1>
+                <p>Manage your income and expenses in one place.</p>
+            </div>
+        </section>
+
+        <!-- Summary Cards -->
+        <section class="summary-grid">
+            <div class="summary-card income-card">
+                <p>Total Income</p>
+                <h2 id="totalIncome">₹0.00</h2>
+            </div>
+
+            <div class="summary-card expense-card">
+                <p>Total Expenses</p>
+                <h2 id="totalExpenses">₹0.00</h2>
+            </div>
+
+            <div class="summary-card balance-card">
+                <p>Current Balance</p>
+                <h2 id="balance">₹0.00</h2>
+            </div>
+        </section>
+
+        <!-- Add Transaction -->
+        <section class="panel">
+            <h2 id="formTitle">Add New Transaction</h2>
+
+            <form id="transactionForm">
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="description">Description</label>
+                        <input
+                            type="text"
+                            id="description"
+                            placeholder="Example: Monthly Salary"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="amount">Amount (₹)</label>
+                        <input
+                            type="number"
+                            id="amount"
+                            placeholder="Enter amount"
+                            min="0.01"
+                            step="0.01"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="type">Transaction Type</label>
+                        <select id="type" required>
+                            <option value="income">Income</option>
+                            <option value="expense">Expense</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="category">Category</label>
+                        <select id="category" required>
+                            <option value="Salary">Salary</option>
+                            <option value="Food">Food</option>
+                            <option value="Transport">Transport</option>
+                            <option value="Shopping">Shopping</option>
+                            <option value="Education">Education</option>
+                            <option value="Bills">Bills</option>
+                            <option value="Entertainment">Entertainment</option>
+                            <option value="Health">Health</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="date">Date</label>
+                        <input type="date" id="date" required>
+                    </div>
+
+                </div>
+
+                <p id="errorMessage" class="error-message"></p>
+
+                <div class="form-buttons">
+                    <button type="submit" id="submitBtn" class="primary-btn">
+                        Add Transaction
+                    </button>
+
+                    <button type="button" id="cancelButton" class="secondary-btn" hidden>
+                        Cancel Edit
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Transaction History -->
+        <section class="panel">
+            <div class="section-heading">
+                <div>
+                    <h2>Transaction History</h2>
+                    <p>View and manage your transactions.</p>
+                </div>
+            </div>
+
+            <div class="filter-row">
+                <input
+                    type="search"
+                    id="searchInput"
+                    placeholder="Search transactions..."
+                >
+
+                <select id="filterType">
+                    <option value="all">All Transactions</option>
+                    <option value="income">Income Only</option>
+                    <option value="expense">Expenses Only</option>
+                </select>
+            </div>
+
+            <div id="transactionList" class="transaction-list">
+                <p class="empty-message">No transactions added yet.</p>
+            </div>
+        </section>
+
+        <!-- Analytical Graphs -->
+        <section class="panel analytics-section">
+            <h2>Financial Analytics</h2>
+            <p class="section-description">
+                Understand your financial performance through graphs.
+            </p>
+
+            <div class="analytics-grid">
+
+                <div class="analytics-card">
+                    <h3>Monthly Income vs Expense</h3>
+                    <div class="chart-container">
+                        <canvas id="incomeExpenseChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="analytics-card">
+                    <h3>Category-wise Expenses</h3>
+                    <div class="chart-container">
+                        <canvas id="categoryPieChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="analytics-card">
+                    <h3>Monthly Savings Trend</h3>
+                    <div class="chart-container">
+                        <canvas id="savingsLineChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="analytics-card insight-card">
+                    <h3>Highest Spending Category</h3>
+                    <h2 id="highestCategory">No data yet</h2>
+                    <p id="highestCategoryAmount">
+                        Add expenses to view your spending analysis.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Savings Tip -->
+        <section class="panel tip-panel">
+            <h2>Smart Savings Tip</h2>
+            <p id="savingsTip">
+                Start adding your transactions to receive a savings insight.
+            </p>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 SmartSpend | Track Smart. Save More.</p>
+    </footer>
+
+</body>
+</html>
